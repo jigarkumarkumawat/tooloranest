@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172a">
+<meta name="description" content="Free online tools for students, creators and everyday work: image compressor, photo resizer, PDF maker, QR generator, calculators and more. Fast and browser-based.">
+<meta name="keywords" content="free online tools, image compressor, photo resizer, image to PDF, QR code generator, word counter, YouTube thumbnail, student tools, creator tools">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SmartStudent & Creator Hub | Free Online Tools">
+<meta property="og:description" content="Free, fast and easy online tools for students and creators around the world.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<title>SmartStudent & Creator Hub | Free Online Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#f5f7fc;--ink:#172033;--muted:#69758b;--card:#fff;--line:#e7ebf3;--navy:#10172a;--purple:#7357f5;--blue:#4389f7;--cyan:#21b6c7;--pink:#f06b9b;--green:#22a77a;--shadow:0 14px 40px rgba(29,43,79,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.topbar{background:var(--navy);color:#fff;padding:13px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-family:Outfit,sans-serif;font-weight:800;font-size:19px}.brandmark{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,#8b70ff,#28c4cb);display:grid;place-items:center;font-size:20px}.topnote{font-size:12px;color:#c2cbe0}.wrap{max-width:1160px;margin:auto;padding:0 22px}.hero{margin:28px auto 24px;padding:42px 38px;border-radius:28px;background:radial-gradient(circle at 85% 15%,rgba(55,203,211,.42),transparent 26%),radial-gradient(circle at 75% 90%,rgba(139,112,255,.5),transparent 30%),linear-gradient(120deg,#17213c,#25235a 60%,#244c68);color:white;position:relative;overflow:hidden;min-height:260px;display:flex;align-items:center}.hero:after{content:"✦";position:absolute;right:9%;top:25px;font-size:110px;color:#ffffff17}.hero-content{max-width:650px;position:relative;z-index:1}.eyebrow{display:inline-flex;background:#ffffff1c;border:1px solid #ffffff30;border-radius:99px;padding:7px 12px;font-size:12px;letter-spacing:.4px}.hero h1{font:800 clamp(30px,5vw,48px)/1.08 Outfit,sans-serif;margin:17px 0 12px;letter-spacing:-1.2px}.hero p{color:#d7def2;line-height:1.65;margin:0;max-width:590px}.hero-art{position:absolute;right:7%;bottom:16px;width:235px;height:190px;border-radius:28px;background:linear-gradient(145deg,#ffffff26,#ffffff08);border:1px solid #ffffff30;transform:rotate(-7deg);display:grid;place-items:center;font-size:82px;box-shadow:0 20px 50px #0002}.hero-art span{transform:rotate(7deg)}.ad{border:2px dashed #cbd2df;background:#f9faff;color:#8791a4;border-radius:13px;text-align:center;padding:17px 10px;margin:20px auto;font-size:12px;letter-spacing:.3px}.ad strong{display:block;color:#7c879b;font-size:11px;margin-bottom:4px}.searchrow{display:flex;gap:12px;align-items:center;margin:25px 0 16px}.searchbox{position:relative;flex:1}.searchbox span{position:absolute;left:16px;top:13px;font-size:18px;color:#8b95a8}.searchbox input{width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px 14px 45px;outline:none;box-shadow:0 4px 15px #24345408}.searchbox input:focus,input:focus,textarea:focus,select:focus{border-color:#9b8aff!important;box-shadow:0 0 0 3px #7357f51a!important}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}.filter{border:1px solid var(--line);background:#fff;color:#647087;border-radius:99px;padding:9px 16px;font-size:13px;font-weight:700}.filter.active{background:var(--navy);color:#fff;border-color:var(--navy)}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px}.sectionhead h2{font:700 23px Outfit;margin:0}.sectionhead p{margin:5px 0 0;color:var(--muted);font-size:13px}.count{color:var(--muted);font-size:12px}.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:28px}.tool-card{border:1px solid var(--line);background:var(--card);border-radius:19px;padding:19px;text-align:left;min-height:174px;box-shadow:0 5px 18px #20345b06;transition:.2s;display:flex;flex-direction:column;align-items:flex-start}.tool-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d8d0ff}.tool-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;margin-bottom:14px}.tool-card h3{font:700 15px Outfit;margin:0 0 6px}.tool-card p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}.tag{font-size:10px;font-weight:800;color:#7a65dc;margin-top:auto;padding-top:12px;text-transform:uppercase;letter-spacing:.5px}.tool-view{display:none;margin:25px 0 40px}.tool-view.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.back{border:0;background:#ece9ff;color:#5e4bd0;padding:10px 15px;border-radius:10px;font-weight:700;margin-bottom:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:var(--shadow)}.tool-title{font:700 26px Outfit;margin:0 0 7px}.tool-desc{color:var(--muted);font-size:13px;margin:0 0 22px;line-height:1.6}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}.field label{font-size:12px;font-weight:700;color:#4f5b70}.field input,.field textarea,.field select{width:100%;padding:12px 13px;border:1px solid #dfe4ee;border-radius:11px;background:#fff;outline:none;color:var(--ink)}.field textarea{min-height:135px;resize:vertical}.btn{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(120deg,var(--purple),#4c83f6);color:white;font-weight:700;box-shadow:0 7px 16px #7357f52c}.btn.secondary{background:#edf0f8;color:#344057;box-shadow:none}.btn.green{background:#159c75}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.result{background:#f5f6fc;border:1px solid #e8eaf3;border-radius:13px;padding:14px;margin:12px 0;color:#33405a;font-size:13px;line-height:1.6;overflow-wrap:anywhere}.preview{max-width:100%;max-height:310px;object-fit:contain;border-radius:12px;background:#f2f4f8}.drop{border:2px dashed #c8cde0;background:#fafaff;border-radius:15px;padding:25px;text-align:center;color:#69758b}.drop.drag{background:#f0edff;border-color:#8b75f5}.small{font-size:11px;color:var(--muted)}.filelist{display:grid;gap:8px;margin:12px 0}.fileitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:12px}.fileitem button{border:0;background:#eef0f7;border-radius:7px;padding:6px 9px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#f5f6fc;padding:13px;border-radius:12px}.stat b{display:block;font:700 22px Outfit}.stat span{font-size:11px;color:var(--muted)}.bio-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.bio-item{border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;line-height:1.5}.bio-item button{float:right;border:0;background:#eeeaff;color:#604bd3;padding:5px 8px;border-radius:7px;font-size:11px}.qrbox{display:inline-block;background:white;padding:12px;border:1px solid var(--line);border-radius:14px;margin-top:12px}#qrcode img,#qrcode canvas{display:block;max-width:100%}.compare{display:flex;gap:20px;flex-wrap:wrap}.compare>div{flex:1;min-width:180px}.footer{margin-top:45px;background:#111a30;color:#d7deed;padding:32px 0}.footerinner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.footer p{font-size:12px;color:#aeb9d0}.footerlinks{display:flex;gap:17px;flex-wrap:wrap}.footerlinks button{background:none;border:0;color:#dbe2f2;font-size:12px;text-decoration:underline;text-underline-offset:3px}.modal{display:none;position:fixed;inset:0;background:#091226b8;z-index:20;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalbox{background:#fff;border-radius:20px;max-width:560px;width:100%;padding:25px;max-height:80vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h3{font:700 22px Outfit;margin:0}.close{border:0;background:#f0f1f6;border-radius:9px;padding:8px 11px}.whatsapp{position:fixed;right:19px;bottom:19px;z-index:10;background:#1eaf69;color:white;text-decoration:none;border-radius:99px;padding:13px 17px;font-size:13px;font-weight:800;box-shadow:0 8px 24px #0b8c4a55}.hidden{display:none!important}.notice{font-size:12px;color:#748096;line-height:1.6;margin-top:10px}
+@media(max-width:900px){.tools-grid{grid-template-columns:repeat(2,1fr)}.hero-art{right:4%;opacity:.45}.hero-content{max-width:78%}}
+@media(max-width:560px){.topbar{padding:11px 17px}.brand{font-size:15px}.topnote{display:none}.wrap{padding:0 15px}.hero{padding:30px 22px;min-height:245px;margin-top:17px}.hero h1{font-size:34px}.hero p{font-size:13px}.hero-art{right:-35px;bottom:-15px;width:150px;height:140px;font-size:58px;opacity:.25}.tools-grid{gap:10px}.tool-card{padding:14px;min-height:170px}.tool-card h3{font-size:14px}.tool-card p{font-size:11px}.sectionhead h2{font-size:20px}.formgrid,.bio-list{grid-template-columns:1fr}.panel{padding:18px}.tool-title{font-size:22px}.stats{grid-template-columns:repeat(2,1fr)}.ad{font-size:10px}.whatsapp{right:12px;bottom:12px;padding:12px 14px}.searchrow{margin-top:18px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"SmartStudent & Creator Hub","description":"Free browser-based tools for students and creators.","inLanguage":["en","hi"]}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">✦</div><span>SmartStudent <span style="color:#8c7bff">&</span> Creator Hub</span></div>
+  <div style="display:flex;align-items:center;gap:12px"><button id="langToggle" class="langtoggle" style="padding:7px 12px;background:#ffffff16;color:white;border-color:#ffffff30">EN / HI</button><div class="topnote">Free tools · Fast · Privacy-friendly</div></div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">✦ YOUR EVERYDAY DIGITAL TOOLKIT</span>
+      <h1>Make more. Learn faster.<br>Do it all in one place.</h1>
+      <p>Free, simple online tools for students, creators and curious minds. No account required — your files are processed right in your browser.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true"><span>🚀</span></div>
+  </section>
+
+  <!-- TOP BANNER AD SPACE: Replace this placeholder with your ad network code after approval. -->
+  <div id="ad-top-banner" class="ad"><strong>ADVERTISEMENT</strong>Top Banner Ad Space (728x90 / Responsive)</div>
+
+  <section id="home">
+    <div class="sectionhead"><div><h2>Explore all tools</h2><p>Pick a tool and get things done in seconds.</p></div><span class="count" id="toolCount">11 tools</span></div>
+    <div class="searchrow"><div class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Search a tool… e.g. PDF, QR, percentage" aria-label="Search tools"></div></div>
+    <div class="filters">
+      <button class="filter active" data-filter="all">All Tools</button>
+      <button class="filter" data-filter="student">Student Tools</button>
+      <button class="filter" data-filter="creator">Creator Tools</button>
+    </div>
+    <div class="tools-grid" id="toolsGrid">
+      <button class="tool-card" data-tool="resizer" data-category="student"><span class="tool-icon" style="background:#eeeaff">🪪</span><h3>Exam Photo & Signature Resizer</h3><p>Resize and compress images to a target KB size.</p><span class="tag">Student tool ↗</span></button>
+      <button class="tool-card" data-tool="pdf" data-category="student"><span class="tool-icon" style="background:#e8f4ff">📄</span><h3>Notes Image to PDF</h3><p>Combine multiple notes photos into one PDF.</p><span class="tag">Student tool ↗</span></button>
+      <button class="tool-card" data-tool="calculator" data-category="student"><span class="tool-icon" style="background:#e6f8f1">🧮</span><h3>Age & Marks Calculator</h3><p>Calculate exact age, percentage and CGPA.</p><span class="tag">Student tool ↗</span></button>
+      <button class="tool-card" data-tool="text" data-category="student"><span class="tool-icon" style="background:#fff1e5">✍️</span><h3>Word Counter & Case Converter</h3><p>Count words and change text case instantly.</p><span class="tag">Student tool ↗</span></button>
+      <button class="tool-card" data-tool="youtube" data-category="creator"><span class="tool-icon" style="background:#ffe9ed">▶️</span><h3>YouTube Thumbnail Viewer</h3><p>Preview available video thumbnail sizes.</p><span class="tag">Creator tool ↗</span></button>
+      <button class="tool-card" data-tool="bio" data-category="creator"><span class="tool-icon" style="background:#f2eaff">#️⃣</span><h3>Bio & Hashtag Generator</h3><p>Generate profile bio ideas and hashtags.</p><span class="tag">Creator tool ↗</span></button>
+      <button class="tool-card" data-tool="qr" data-category="creator"><span class="tool-icon" style="background:#e6f6f8">▦</span><h3>Free QR Code Generator</h3><p>Create a QR code for text, links or UPI IDs.</p><span class="tag">Creator tool ↗</span></button>
+      <button class="tool-card" data-tool="compressor" data-category="creator"><span class="tool-icon" style="background:#fff3df">🖼️</span><h3>Smart Image Compressor</h3><p>Reduce image file size with quality control.</p><span class="tag">Creator tool ↗</span></button>
+      <button class="tool-card" data-tool="cropper" data-category="creator"><span class="tool-icon" style="background:#e9f2ff">✂️</span><h3>Image Crop & Resize</h3><p>Crop images to common social and profile ratios.</p><span class="tag">Creator tool ↗</span></button>
+      <button class="tool-card" data-tool="converter" data-category="student"><span class="tool-icon" style="background:#e8f8f2">🔁</span><h3>Unit Converter</h3><p>Convert length, weight and temperature units.</p><span class="tag">Student tool ↗</span></button>
+      <button class="tool-card" data-tool="logo" data-category="creator"><span class="tool-icon" style="background:#fff0f5">🎨</span><h3>Simple Logo Maker</h3><p>Create and download a clean text-based logo.</p><span class="tag">Creator tool ↗</span></button>
+    </div>
+    <div class="result hidden" id="noResults">No matching tools found. Try another search.</div>
+    <section style="margin:38px 0 20px">
+      <div class="sectionhead"><div><h2>Free tools for everyday tasks</h2><p>Simple browser-based utilities for study, work and content creation.</p></div></div>
+      <p style="color:#667188;line-height:1.8;font-size:14px">SmartStudent & Creator Hub brings useful online tools together in one place. Resize exam photos, convert notes into PDFs, calculate percentages, count words, create QR codes, prepare creator bios and compress images. Most tools process your selected files directly in your browser, so your files are not uploaded to our server by this starter website.</p>
+      <div class="formgrid">
+        <div class="result"><b>For students</b><br>Prepare images for applications, combine class notes into PDFs, calculate marks and work with text.</div>
+        <div class="result"><b>For creators</b><br>Preview YouTube thumbnails, create QR codes, prepare social bios and optimize images for sharing.</div>
+      </div>
+      <h3 style="font:700 19px Outfit;margin:25px 0 10px">Explore our free online tools</h3>
+      <div class="result"><b>Exam Photo Resizer:</b> Resize and compress passport-style photos and signatures for online forms. Always confirm the exact dimensions and file-size rules with the exam or application authority.</div>
+      <div class="result"><b>Image to PDF Converter:</b> Combine scanned pages, class notes and document photos into one downloadable PDF file.</div>
+      <div class="result"><b>Age and Percentage Calculator:</b> Calculate age between two dates and work out marks percentage with a clearly labelled approximate CGPA conversion.</div>
+      <div class="result"><b>Word Counter:</b> Count words, characters, sentences and paragraphs, then convert text case for writing tasks.</div>
+      <div class="result"><b>YouTube Thumbnail Viewer:</b> Preview publicly available thumbnail sizes using a YouTube video link. Respect the original creator's rights.</div>
+      <div class="result"><b>QR Code Generator:</b> Create a downloadable QR image for a website, text or payment identifier. Check payment details carefully before sharing.</div>
+      <div class="result"><b>Image Compressor and Cropper:</b> Optimize image dimensions and file size for websites, forms and social media.</div>
+      <div class="result"><b>Unit Converter and Logo Maker:</b> Convert common measurements and create a simple downloadable text-based brand graphic.</div>
+      <h3 style="font:700 19px Outfit;margin:25px 0 10px">Recommended resources</h3>
+      <div class="formgrid">
+        <div class="result"><b>Affiliate recommendations</b><p>Useful study supplies, creator tools and software recommendations can be listed here after joining an eligible affiliate programme. Add only genuine tracked links and a clear affiliate disclosure.</p><span class="small">Affiliate placement placeholder — no links are active yet.</span></div>
+        <div class="result"><b>Brand partnerships</b><p>Companies may feature a clearly labelled sponsored resource or offer here after a genuine agreement is made and the promotion is reviewed.</p><span class="small">Sponsored listing placeholder — no sponsor is currently active.</span></div>
+      </div>
+      <h3 style="font:700 19px Outfit;margin:25px 0 10px">Frequently asked questions</h3>
+      <details class="result"><summary><b>Are these tools free?</b></summary><p>Yes. The tools in this version are free to use. Your internet connection may be needed to load some libraries.</p></details>
+      <details class="result"><summary><b>Are my photos uploaded?</b></summary><p>Image processing tools in this starter version use your browser. The YouTube thumbnail viewer loads public thumbnail images from YouTube image servers.</p></details>
+      <details class="result"><summary><b>Can I use the website on a phone?</b></summary><p>Yes. The layout is responsive and designed for mobile, tablet and desktop screens.</p></details>
+      <details class="result"><summary><b>Can I use these tools for official exam applications?</b></summary><p>Check the exam authority's exact photo dimensions, file type and size rules before submitting. This tool cannot guarantee acceptance.</p></details>
+    </section>
+  </section>
+
+  <section id="toolView" class="tool-view">
+    <button class="back" id="backBtn">← Back to All Tools</button>
+    <div class="panel" id="toolPanel"></div>
+  </section>
+
+  <!-- A middle native ad placeholder is inserted inside the active tool, above its first main action. -->
+  <!-- BOTTOM BANNER AD SPACE: Replace this placeholder with your ad network code after approval. -->
+  <div id="ad-bottom-banner" class="ad"><strong>ADVERTISEMENT</strong>Bottom Banner Ad Space</div>
+</main>
+<footer class="footer">
+  <div class="wrap footerinner">
+    <div><div class="brand"><div class="brandmark">✦</div>SmartStudent & Creator Hub</div><p>Useful tools for a smarter digital life. Built for everyone, everywhere.</p><p>Some future links may be affiliate links. We will clearly disclose paid promotions and affiliate relationships where applicable.</p><p>© <span id="year"></span> SmartStudent & Creator Hub. All rights reserved.</p></div>
+    <nav class="footerlinks" aria-label="Footer links">
+      <button data-modal="about">About Us</button><button data-modal="privacy">Privacy Policy</button><button data-modal="disclaimer">Disclaimer</button><button data-modal="contact">Contact Us</button>
+    </nav>
+  </div>
+</footer>
+<a class="whatsapp" id="shareBtn" href="#" target="_blank" rel="noopener">☘ Share on WhatsApp</a>
+<div class="modal" id="modal"><div class="modalbox"><div class="modalhead"><h3 id="modalTitle"></h3><button class="close" id="modalClose">✕</button></div><div id="modalBody" class="notice" style="font-size:14px;color:#59657a"></div></div></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const formatBytes = n => n < 1024 ? n+' B' : n < 1048576 ? (n/1024).toFixed(1)+' KB' : (n/1048576).toFixed(2)+' MB';
+const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#year').textContent = new Date().getFullYear();
+let hindiMode=false;
+$('#langToggle').addEventListener('click',()=>{
+ hindiMode=!hindiMode;
+ $('#langToggle').textContent=hindiMode?'HI / EN':'EN / HI';
+ document.querySelector('.topnote').textContent=hindiMode?'मुफ्त टूल · तेज़ · आपकी गोपनीयता का ध्यान':'Free tools · Fast · Privacy-friendly';
+ document.querySelector('.eyebrow').textContent=hindiMode?'✦ आपका डिजिटल टूलकिट':'✦ YOUR EVERYDAY DIGITAL TOOLKIT';
+ document.querySelector('.hero h1').innerHTML=hindiMode?'ज्यादा बनाएं। तेजी से सीखें।<br>सब कुछ एक जगह।':'Make more. Learn faster.<br>Do it all in one place.';
+ document.querySelector('.hero p').textContent=hindiMode?'छात्रों, क्रिएटर्स और सभी के लिए मुफ्त ऑनलाइन टूल। बिना अकाउंट के इस्तेमाल करें।':'Free, simple online tools for students, creators and curious minds. No account required — your files are processed right in your browser.';
+ document.querySelector('#home .sectionhead h2').textContent=hindiMode?'सभी टूल देखें':'Explore all tools';
+ document.querySelector('#home .sectionhead p').textContent=hindiMode?'अपना टूल चुनें और कुछ ही सेकंड में काम पूरा करें।':'Pick a tool and get things done in seconds.';
+ $('#searchInput').placeholder=hindiMode?'टूल खोजें… जैसे PDF, QR, प्रतिशत':'Search a tool… e.g. PDF, QR, percentage';
+ const names=hindiMode?['सभी टूल','छात्र टूल','क्रिएटर टूल']:['All Tools','Student Tools','Creator Tools'];
+ $$('.filter').forEach((b,i)=>{if(i<3)b.textContent=names[i];});
+});
+$('#shareBtn').href = 'https://wa.me/?text='+encodeURIComponent('Try SmartStudent & Creator Hub — free online tools: '+location.href);
+let activeTool = null;
+const toolTemplates = {
+resizer:`<h2 class="tool-title">Exam Photo & Signature Resizer</h2><p class="tool-desc">Compress an image toward a target file size and set its dimensions. Results depend on image content and browser support.</p>
+<div class="formgrid"><div class="field"><label>Choose image</label><input type="file" id="resizeFile" accept="image/*"></div><div class="field"><label>Target file size</label><select id="targetKB"><option value="20">20 KB</option><option value="50" selected>50 KB</option><option value="100">100 KB</option><option value="custom">Custom size</option></select></div><div class="field hidden" id="customWrap"><label>Custom target (KB)</label><input id="customKB" type="number" min="1" max="5000" value="75"></div><div class="field"><label>Width (pixels)</label><input id="resizeW" type="number" min="1" max="6000" placeholder="e.g. 200"></div><div class="field"><label>Height (pixels)</label><input id="resizeH" type="number" min="1" max="6000" placeholder="e.g. 230"></div></div>
+<div id="resizePreview" class="result">Select an image to preview it here.</div><div class="btnrow"><button class="btn" id="makeResize">Compress image</button><a class="btn green hidden" id="resizeDownload" download="resized-photo.jpg">Download image</a></div><div id="resizeStatus" class="small"></div>`,
+pdf:`<h2 class="tool-title">Notes Image to PDF Converter</h2><p class="tool-desc">Select several photos, arrange their order, then export them into one PDF. Images stay on your device.</p>
+<div class="field"><label>Select note photos</label><input type="file" id="pdfFiles" accept="image/*" multiple></div><div id="pdfList" class="filelist"></div><div class="btnrow"><button class="btn" id="makePDF">Create & Download PDF</button></div><div id="pdfStatus" class="small"></div><p class="notice">Tip: Use clear, well-lit photos for better PDF readability. The PDF library loads from a free CDN, so an internet connection is needed for the first load.</p>`,
+calculator:`<h2 class="tool-title">Exact Age & Marks Calculator</h2><p class="tool-desc">Calculate your age on an exam date, marks percentage and a simple percentage-to-CGPA estimate.</p>
+<div class="formgrid"><div class="field"><label>Date of birth</label><input type="date" id="dob"></div><div class="field"><label>Age on date (exam date)</label><input type="date" id="examDate"></div></div><button class="btn" id="ageCalc">Calculate exact age</button><div id="ageResult" class="result">Your age result will appear here.</div><hr style="border:0;border-top:1px solid #edf0f5;margin:23px 0"><h3 style="font:700 18px Outfit">Marks percentage</h3><div class="formgrid"><div class="field"><label>Marks obtained</label><input type="number" id="marks" min="0" step="any" placeholder="e.g. 425"></div><div class="field"><label>Total marks</label><input type="number" id="totalMarks" min="1" step="any" placeholder="e.g. 500"></div></div><button class="btn" id="marksCalc">Calculate percentage</button><div id="marksResult" class="result">Percentage and estimated CGPA will appear here.</div>`,
+text:`<h2 class="tool-title">Word Counter & Text Case Converter</h2><p class="tool-desc">Write or paste your text. Counts update live as you type.</p><div class="field"><label>Your text</label><textarea id="textInput" placeholder="Start typing or paste your text here…"></textarea></div><div class="stats"><div class="stat"><b id="words">0</b><span>Words</span></div><div class="stat"><b id="chars">0</b><span>Characters</span></div><div class="stat"><b id="sentences">0</b><span>Sentences</span></div><div class="stat"><b id="paragraphs">0</b><span>Paragraphs</span></div></div><div class="btnrow"><button class="btn secondary" data-case="upper">UPPERCASE</button><button class="btn secondary" data-case="lower">lowercase</button><button class="btn secondary" data-case="title">Title Case</button><button class="btn green" id="copyText">Copy Text</button></div><div id="copyStatus" class="small"></div>`,
+youtube:`<h2 class="tool-title">YouTube Thumbnail Viewer</h2><p class="tool-desc">Paste a YouTube video link to preview available thumbnail image sizes. Availability varies by video.</p><div class="field"><label>YouTube URL</label><input id="youtubeURL" type="url" placeholder="https://www.youtube.com/watch?v=..."></div><button class="btn" id="getThumb">Show thumbnails</button><div id="thumbResults" class="result">Your thumbnail previews will appear here.</div><p class="notice">This tool displays publicly accessible thumbnail image URLs. Some videos may not have every size. Respect the creator's rights and YouTube's terms when reusing images.</p>`,
+bio:`<h2 class="tool-title">Instagram Bio & Hashtag Generator</h2><p class="tool-desc">Create quick bio ideas and hashtag suggestions for your profile or post.</p><div class="formgrid"><div class="field"><label>Category</label><select id="bioCategory"><option>Study / Motivation</option><option>Gaming</option><option>Tech</option><option>Vlog</option><option>Shayari</option></select></div><div class="field"><label>Keyword / name</label><input id="bioKeyword" placeholder="e.g. dream big, gamer, travel"></div></div><button class="btn" id="generateBio">Generate ideas</button><div id="bioResults" style="margin-top:17px"></div>`,
+qr:`<h2 class="tool-title">Free QR Code Generator</h2><p class="tool-desc">Create a QR code for a website, plain text, contact detail or UPI payment ID.</p><div class="field"><label>Text or URL</label><input id="qrText" placeholder="https://example.com or name@upi"></div><div class="formgrid"><div class="field"><label>QR size</label><select id="qrSize"><option value="180">180 × 180</option><option value="256" selected>256 × 256</option><option value="360">360 × 360</option><option value="512">512 × 512</option></select></div><div class="field"><label>Foreground colour</label><input type="color" id="qrColor" value="#172033"></div></div><button class="btn" id="makeQR">Generate QR code</button><div id="qrcode" class="qrbox hidden"></div><div class="btnrow"><button class="btn green hidden" id="downloadQR">Download PNG</button></div>`,
+cropper:`<h2 class="tool-title">Image Crop & Resize</h2><p class="tool-desc">Crop an image to a common aspect ratio and download the result. This simple cropper uses a centred crop.</p><div class="field"><label>Choose image</label><input type="file" id="cropFile" accept="image/*"></div><div class="formgrid"><div class="field"><label>Aspect ratio</label><select id="cropRatio"><option value="free">Original ratio</option><option value="1:1">Square 1:1</option><option value="4:5">Portrait 4:5</option><option value="16:9">Landscape 16:9</option><option value="9:16">Story 9:16</option><option value="3:2">Photo 3:2</option></select></div><div class="field"><label>Output width (pixels)</label><input id="cropWidth" type="number" min="100" max="5000" value="1080"></div></div><div id="cropPreview" class="result">Choose an image to begin.</div><div class="btnrow"><button class="btn" id="doCrop">Crop image</button><a class="btn green hidden" id="cropDownload" download="cropped-image.jpg">Download image</a></div><div id="cropStatus" class="small"></div>`,
+converter:`<h2 class="tool-title">Unit Converter</h2><p class="tool-desc">Convert common length, weight and temperature units instantly.</p><div class="formgrid"><div class="field"><label>Category</label><select id="unitCategory"><option value="length">Length</option><option value="weight">Weight</option><option value="temp">Temperature</option></select></div><div class="field"><label>Value</label><input id="unitValue" type="number" value="1" step="any"></div><div class="field"><label>From</label><select id="unitFrom"></select></div><div class="field"><label>To</label><select id="unitTo"></select></div></div><button class="btn" id="convertUnit">Convert</button><div id="unitResult" class="result">Your conversion result will appear here.</div>`,
+logo:`<h2 class="tool-title">Simple Logo Maker</h2><p class="tool-desc">Create a simple text-based brand mark and download it as a PNG. For advanced vector branding, use a professional design workflow.</p><div class="formgrid"><div class="field"><label>Brand name</label><input id="logoName" maxlength="24" value="My Brand"></div><div class="field"><label>Tagline (optional)</label><input id="logoTag" maxlength="40" placeholder="Your creative tagline"></div><div class="field"><label>Background colour</label><input type="color" id="logoBg" value="#17213c"></div><div class="field"><label>Text colour</label><input type="color" id="logoFg" value="#ffffff"></div></div><div class="field"><label>Style</label><select id="logoStyle"><option value="modern">Modern</option><option value="classic">Classic</option><option value="bold">Bold</option></select></div><canvas id="logoCanvas" width="1200" height="630" style="width:100%;max-width:650px;border-radius:14px;border:1px solid #e4e8f0"></canvas><div class="btnrow"><button class="btn" id="renderLogo">Update preview</button><button class="btn green" id="downloadLogo">Download PNG</button></div>`,
+compressor:`<h2 class="tool-title">Smart Image Compressor</h2><p class="tool-desc">Reduce image size by adjusting quality. Best for JPEG, PNG and WebP images; output is JPEG.</p><div class="drop" id="compressDrop"><div style="font-size:30px">☁️</div><b>Drop an image here or choose a file</b><p class="small">JPG, PNG or WebP · Processed locally in your browser</p><input type="file" id="compressFile" accept="image/*"></div><div class="field" style="margin-top:18px"><label>Image quality: <b id="qualityLabel">75%</b></label><input type="range" id="quality" min="10" max="90" value="75"></div><div id="compressCompare" class="result">Upload an image to see the before and after comparison.</div><div class="btnrow"><button class="btn" id="compressNow" disabled>Compress image</button><a class="btn green hidden" id="compressDownload" download="compressed-image.jpg">Download image</a></div>`
+};
+function showTool(name){
+ activeTool=name; $('#home').classList.add('hidden'); $('#toolView').classList.add('active'); $('#toolPanel').innerHTML=toolTemplates[name]; const firstAction=$('#toolPanel .btn'); if(firstAction) firstAction.insertAdjacentHTML('beforebegin','<div id="ad-middle-native" class="ad"><strong>ADVERTISEMENT</strong>Middle Native Ad Space (Inside every tool above the Download button)</div>'); $('#ad-bottom-banner').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); initTool(name);
+}
+function goHome(){activeTool=null;$('#toolView').classList.remove('active');$('#home').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+$$('.tool-card').forEach(c=>c.addEventListener('click',()=>showTool(c.dataset.tool)));
+$('#backBtn').addEventListener('click',goHome);
+function initTool(name){
+ if(name==='resizer') initResizer();
+ if(name==='pdf') initPDF();
+ if(name==='calculator') initCalculator();
+ if(name==='text') initText();
+ if(name==='youtube') initYoutube();
+ if(name==='bio') initBio();
+ if(name==='qr') initQR();
+ if(name==='compressor') initCompressor();
+ if(name==='cropper') initCropper();
+ if(name==='converter') initConverter();
+ if(name==='logo') initLogo();
+}
+function loadImage(file){return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Could not read this image.'))};img.src=url;});}
+function canvasBlob(canvas,type,quality){return new Promise(resolve=>canvas.toBlob(resolve,type,quality));}
+function initResizer(){
+ let file=null, output=null;
+ $('#resizeFile').addEventListener('change',async e=>{file=e.target.files[0];if(!file)return;try{const img=await loadImage(file);$('#resizePreview').innerHTML=`<img class="preview" src="${URL.createObjectURL(file)}" alt="Original preview"><p>Original: ${formatBytes(file.size)} · ${img.width} × ${img.height}px</p>`;$('#resizeW').value=img.width;$('#resizeH').value=img.height;}catch(err){$('#resizePreview').textContent=err.message;}});
+ $('#targetKB').addEventListener('change',()=>$('#customWrap').classList.toggle('hidden',$('#targetKB').value!=='custom'));
+ $('#makeResize').addEventListener('click',async()=>{
+  if(!file){$('#resizeStatus').textContent='Please choose an image first.';return;}
+  const w=Math.max(1,Math.min(6000,Number($('#resizeW').value)||0)),h=Math.max(1,Math.min(6000,Number($('#resizeH').value)||0));
+  if(!w||!h){$('#resizeStatus').textContent='Enter valid width and height.';return;}
+  let target= $('#targetKB').value==='custom'?Number($('#customKB').value):Number($('#targetKB').value);
+  if(!target||target<1){$('#resizeStatus').textContent='Enter a valid target size.';return;}
+  $('#resizeStatus').textContent='Compressing…';
+  try{const img=await loadImage(file),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+   let best=null,q=.92;
+   for(let i=0;i<12;i++){const b=await canvasBlob(c,'image/jpeg',q);if(!b)break;best=b;if(b.size<=target*1024)break;q=Math.max(.08,q-.075);}
+   if(!best)throw Error('This browser could not create the image.');
+   output=best;const url=URL.createObjectURL(best);$('#resizeDownload').href=url;$('#resizeDownload').classList.remove('hidden');
+   $('#resizeStatus').textContent=`Finished: ${formatBytes(best.size)} (target ${target} KB). ${best.size>target*1024?'The image could not be reduced below the target without more quality loss.':'Target reached or better.'}`;
+   $('#resizePreview').innerHTML=`<img class="preview" src="${url}" alt="Compressed preview"><p>New size: ${formatBytes(best.size)} · ${w} × ${h}px</p>`;
+  }catch(err){$('#resizeStatus').textContent=err.message;}
+ });
+}
+function initPDF(){
+ let files=[];
+ const render=()=>{$('#pdfList').innerHTML=files.map((f,i)=>`<div class="fileitem"><span>${i+1}. ${escapeHTML(f.name)} <span class="small">(${formatBytes(f.size)})</span></span><span><button data-up="${i}" ${i===0?'disabled':''}>↑</button> <button data-down="${i}" ${i===files.length-1?'disabled':''}>↓</button> <button data-del="${i}">✕</button></span></div>`).join('');$$('[data-up]').forEach(b=>b.onclick=()=>{let i=+b.dataset.up;[files[i-1],files[i]]=[files[i],files[i-1]];render()});$$('[data-down]').forEach(b=>b.onclick=()=>{let i=+b.dataset.down;[files[i+1],files[i]]=[files[i],files[i+1]];render()});$$('[data-del]').forEach(b=>b.onclick=()=>{files.splice(+b.dataset.del,1);render()});};
+ $('#pdfFiles').addEventListener('change',e=>{files.push(...[...e.target.files].filter(f=>f.type.startsWith('image/')));render();e.target.value='';});
+ $('#makePDF').addEventListener('click',async()=>{if(!files.length){$('#pdfStatus').textContent='Add at least one image.';return;}if(!window.jspdf){$('#pdfStatus').textContent='PDF library did not load. Check your internet connection and refresh.';return;}
+  $('#pdfStatus').textContent='Creating PDF…';try{const {jsPDF}=window.jspdf;let doc=null;for(let i=0;i<files.length;i++){const img=await loadImage(files[i]);const c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);const data=c.toDataURL('image/jpeg',.9);const landscape=img.width>img.height;if(i===0)doc=new jsPDF({orientation:landscape?'landscape':'portrait',unit:'mm',format:'a4'});else doc.addPage('a4',landscape?'landscape':'portrait');const pw=doc.internal.pageSize.getWidth(),ph=doc.internal.pageSize.getHeight(),ratio=Math.min(pw/img.width,ph/img.height),iw=img.width*ratio,ih=img.height*ratio;doc.addImage(data,'JPEG',(pw-iw)/2,(ph-ih)/2,iw,ih);}
+  doc.save('smartstudent-notes.pdf');$('#pdfStatus').textContent='Your PDF has been created and downloaded.';}catch(err){$('#pdfStatus').textContent='Could not create PDF: '+err.message;}
+ });
+}
+function initCalculator(){
+ $('#examDate').value=new Date().toISOString().slice(0,10);
+ $('#ageCalc').onclick=()=>{const d=new Date($('#dob').value+'T00:00:00'),t=new Date($('#examDate').value+'T00:00:00');if(!$('#dob').value||!$('#examDate').value||isNaN(d)||isNaN(t)||t<d){$('#ageResult').textContent='Please enter valid dates. The exam date must be on or after the date of birth.';return;}let y=t.getFullYear()-d.getFullYear(),m=t.getMonth()-d.getMonth(),day=t.getDate()-d.getDate();if(day<0){m--;day+=new Date(t.getFullYear(),t.getMonth(),0).getDate();}if(m<0){y--;m+=12;}$('#ageResult').innerHTML=`<b>Exact age:</b> ${y} years, ${m} months and ${day} days.`;};
+ $('#marksCalc').onclick=()=>{const a=Number($('#marks').value),b=Number($('#totalMarks').value);if(!b||b<0||a<0||a>b){$('#marksResult').textContent='Enter valid marks. Obtained marks cannot exceed total marks.';return;}const p=a/b*100;$('#marksResult').innerHTML=`<b>Percentage:</b> ${p.toFixed(2)}%<br><b>Approx. CGPA:</b> ${(p/9.5).toFixed(2)} <span class="small">(rough estimate; grading rules vary by board/university)</span>`;};
+}
+function initText(){
+ const ta=$('#textInput');const update=()=>{const s=ta.value;$('#words').textContent=(s.trim().match(/\S+/g)||[]).length;$('#chars').textContent=s.length;$('#sentences').textContent=(s.match(/[.!?]+(?=\s|$)/g)||[]).length;$('#paragraphs').textContent=s.trim()?s.trim().split(/\n\s*\n/).length:0;};ta.addEventListener('input',update);
+ $$('[data-case]').forEach(b=>b.onclick=()=>{const mode=b.dataset.case;ta.value=mode==='upper'?ta.value.toUpperCase():mode==='lower'?ta.value.toLowerCase():ta.value.toLowerCase().replace(/(^|[.!?]\s+|\n)([a-z])/g,(m,p,c)=>p+c.toUpperCase()).replace(/\b([a-z])/g,c=>c.toUpperCase());update();});
+ $('#copyText').onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);$('#copyStatus').textContent='Text copied.';}catch(e){ta.select();$('#copyStatus').textContent='Select the text and copy it manually.';}};
+}
+function initYoutube(){
+ $('#getThumb').onclick=()=>{let raw=$('#youtubeURL').value.trim(),id='';try{const u=new URL(raw);if(u.hostname.includes('youtu.be'))id=u.pathname.split('/').filter(Boolean)[0]||'';else if(u.hostname.includes('youtube.com'))id=u.searchParams.get('v')||u.pathname.match(/\/(?:shorts|embed)\/([^/?]+)/)?.[1]||'';}catch(e){}
+ if(!/^[a-zA-Z0-9_-]{11}$/.test(id)){$('#thumbResults').textContent='That does not look like a valid YouTube video URL. Please check the link.';return;}
+ const sizes=[['HD / Max Resolution','maxresdefault'],['High Quality','sddefault'],['Standard','hqdefault'],['Medium','mqdefault']];
+ $('#thumbResults').innerHTML=sizes.map(([label,key])=>`<div style="margin:13px 0"><b>${label}</b><br><img class="preview" style="width:min(100%,480px);margin:7px 0" src="https://img.youtube.com/vi/${id}/${key}.jpg" alt="${label} thumbnail" onerror="this.closest('div').querySelector('.small').textContent='Not available for this video.'"><div class="small"></div><div class="btnrow"><a class="btn secondary" href="https://img.youtube.com/vi/${id}/${key}.jpg" target="_blank" rel="noopener">Open image</a></div></div>`).join('');
+ };
+}
+function initBio(){
+ const data={
+ 'Study / Motivation':{bios:['📚 Learning today, leading tomorrow.','🎯 Small steps. Big dreams. Stay focused.','✍️ मेहनत मेरी पहचान, सपने मेरी उड़ान।','☀️ One page at a time. One goal at a time.','🚀 Student | Dreamer | Future achiever','🌱 Growing through every lesson.','💡 Focus • Discipline • Progress','🏆 मेहनत जारी है, मंज़िल करीब है।','📖 Creating my own success story.','✨ Be better than yesterday.'],tags:['#StudyMotivation','#StudentLife','#StudyGram','#StudyWithMe','#ExamPrep','#StudyGoals','#LearningEveryday','#MotivationDaily','#FocusMode','#StudentCommunity','#StudyTips','#SuccessMindset','#DailyProgress','#Education','#NeverGiveUp','#DreamBig','#HardWorkPaysOff','#StudyInspiration','#GoalGetter','#ProductiveDay','#RevisionTime','#StudyRoutine','#KnowledgeIsPower','#KeepLearning','#ExamSeason','#Notes','#SchoolLife','#CollegeLife','#Discipline','#BelieveInYourself']},
+ 'Gaming':{bios:['🎮 Play smart. Level up daily.','🔥 Gamer by passion, winner by practice.','🕹️ Respawn. Refocus. Repeat.','⚡ Gaming is my happy place.','🎧 One more match, one more memory.','🏆 Building skills, not excuses.','🎮 Casual player | Serious fun','💥 Game on. Noise off.','👾 Living life one level at a time.','🚀 Press start. Chase greatness.'],tags:['#Gaming','#GamerLife','#Gameplay','#GamingCommunity','#MobileGaming','#PCGaming','#Esports','#GamingSetup','#GameOn','#ProGamer','#GamingClips','#StreamerLife','#Gamer','#VideoGames','#GamingReels','#LetsPlay','#GameTime','#LevelUp','#GamingWorld','#OnlineGaming','#SquadGoals','#GamingContent','#DailyGaming','#GameLover','#PlayToWin','#NoobToPro','#GamingZone','#LiveGaming','#GG','#NextLevel']},
+ 'Tech':{bios:['💻 Curious mind. Digital future.','⚙️ Exploring tech, one idea at a time.','📱 Tech enthusiast | Lifelong learner','🚀 Building tomorrow with technology.','🤖 Curious about how things work.','💡 Simple ideas. Smart solutions.','🌐 Tech • Creativity • Innovation','🔋 Always updating my knowledge.','🧠 Learning, creating, sharing.','✨ Future-ready mindset.'],tags:['#Technology','#TechNews','#TechLover','#Innovation','#Gadgets','#ArtificialIntelligence','#TechTips','#DigitalWorld','#FutureTech','#CodingLife','#Programming','#TechCommunity','#MobileTech','#SmartDevices','#Software','#DeveloperLife','#TechUpdates','#CyberSecurity','#LearnToCode','#DigitalSkills','#StartupLife','#科技','#TechReview','#HowToTech','#CreatorTech','#WebDevelopment','#AppDevelopment','#TechDaily','#GeekLife','#ExploreTech']},
+ 'Vlog':{bios:['📸 Collecting moments, not things.','🌍 Life is a story. Here is mine.','☀️ Little moments, big memories.','🎥 Creating memories one vlog at a time.','✨ Exploring life with a curious heart.','🚶 New places. New stories.','📍 Sharing my everyday adventures.','🌈 Finding magic in ordinary days.','🎬 My life, my lens, my story.','💛 Good vibes and real-life moments.'],tags:['#Vlog','#DailyVlog','#Vlogger','#LifestyleVlog','#TravelVlog','#MiniVlog','#DayInMyLife','#VlogLife','#ContentCreator','#LifeUpdates','#ExploreMore','#TravelDiaries','#DailyLife','#BehindTheScenes','#Vloggers','#VideoDiary','#Memories','#GoodVibes','#WeekendVibes','#CreatorLife','#ReelsIndia','#YouTubeVlog','#PersonalVlog','#AdventureTime','#Storytelling','#EverydayMoments','#LifestyleCreator','#NewVideo','#VlogChannel','#VisualDiary']},
+ 'Shayari':{bios:['✍️ अल्फ़ाज़ों में दिल की बात लिखता हूँ।','🌙 खामोशी भी कभी कहानी कहती है।','🖋️ शब्द कम, एहसास गहरे।','✨ दिल से लिखता हूँ, दिल तक पहुँचता हूँ।','🌹 हर लफ़्ज़ में एक एहसास।','📖 कुछ बातें शायरी में अच्छी लगती हैं।','☁️ ख्यालों का अपना एक आसमान है।','💫 एहसासों को शब्द देता हूँ।','🖤 सादगी में भी एक कहानी है।','🌸 लिखना मेरा सुकून है।'],tags:['#Shayari','#HindiShayari','#UrduShayari','#LoveShayari','#SadShayari','#MotivationalShayari','#ShayariLovers','#Poetry','#Alfaaz','#Ehsaas','#DilKiBaat','#ShayariStatus','#HindiQuotes','#PoetryCommunity','#TwoLineShayari','#Ishq','#Mohabbat','#LifeQuotes','#Suvichar','#WritersOfInstagram','#ShayariWorld','#DailyShayari','#Kavita','#Lafz','#Jazbaat','#HeartTouching','#PoetryLovers','#HindiPoetry','#QuoteOfTheDay','#Words']
+ }};
+ $('#generateBio').onclick=()=>{const cat=$('#bioCategory').value,key=$('#bioKeyword').value.trim(),d=data[cat],bios=d.bios.map(x=>key?x+' | '+key:x);$('#bioResults').innerHTML='<h3 style="font:700 17px Outfit">Bio ideas</h3><div class="bio-list">'+bios.map((x,i)=>`<div class="bio-item">${escapeHTML(x)}<button data-copybio="${i}">Copy</button></div>`).join('')+'</div><h3 style="font:700 17px Outfit;margin-top:20px">30 hashtag ideas</h3><div class="result" id="tagsText">'+escapeHTML(d.tags.join(' '))+'</div><button class="btn secondary" id="copyTags">Copy all hashtags</button>';$$('[data-copybio]').forEach(b=>b.onclick=()=>copyValue(b.parentElement.childNodes[0].textContent.trim(),b));$('#copyTags').onclick=()=>copyValue(d.tags.join(' '),$('#copyTags'));};
+}
+async function copyValue(value,button){try{await navigator.clipboard.writeText(value);const old=button.textContent;button.textContent='Copied!';setTimeout(()=>button.textContent=old,1200);}catch(e){alert('Copy is not available in this browser. Please select and copy the text.');}}
+function initQR(){
+ let current=null;
+ $('#makeQR').onclick=()=>{const value=$('#qrText').value.trim(),size=Number($('#qrSize').value);if(!value){alert('Enter text or a URL first.');return;}if(!window.QRCode){alert('QR library did not load. Check your internet connection and refresh.');return;}$('#qrcode').innerHTML='';$('#qrcode').classList.remove('hidden');new QRCode($('#qrcode'),{text:value,width:size,height:size,colorDark:$('#qrColor').value,colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});setTimeout(()=>{$('#downloadQR').classList.remove('hidden');},250);};
+ $('#downloadQR').onclick=()=>{const c=$('#qrcode canvas'),img=$('#qrcode img');const url=c?c.toDataURL('image/png'):img?.src;if(!url)return;const a=document.createElement('a');a.href=url;a.download='smart-qr-code.png';a.click();};
+}
+function initCompressor(){
+ let file=null,compressed=null;
+ const updateLabel=()=>$('#qualityLabel').textContent=$('#quality').value+'%';$('#quality').oninput=updateLabel;
+ const handle=async f=>{if(!f||!f.type.startsWith('image/')){alert('Please choose a valid image file.');return;}file=f;$('#compressCompare').innerHTML=`<b>Original file:</b> ${escapeHTML(f.name)}<br><b>Original size:</b> ${formatBytes(f.size)}<br><span class="small">Choose a quality level and press Compress image.</span>`;$('#compressNow').disabled=false;};
+ $('#compressFile').onchange=e=>handle(e.target.files[0]);
+ const drop=$('#compressDrop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');handle(e.dataTransfer.files[0]);};
+ $('#compressNow').onclick=async()=>{if(!file)return;$('#compressNow').disabled=true;$('#compressNow').textContent='Working…';try{const img=await loadImage(file),c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);compressed=await canvasBlob(c,'image/jpeg',Number($('#quality').value)/100);if(!compressed)throw Error('Compression failed.');const url=URL.createObjectURL(compressed);$('#compressDownload').href=url;$('#compressDownload').classList.remove('hidden');const saved=Math.max(0,(1-compressed.size/file.size)*100);$('#compressCompare').innerHTML=`<div class="compare"><div><b>Original</b><p>${formatBytes(file.size)}</p></div><div><b>Compressed</b><p>${formatBytes(compressed.size)}</p></div></div><b>${saved.toFixed(1)}% size change</b><br><img class="preview" style="margin-top:12px" src="${url}" alt="Compressed image preview">`;}catch(e){$('#compressCompare').textContent=e.message;}finally{$('#compressNow').disabled=false;$('#compressNow').textContent='Compress image';}};
+}
+
+function initCropper(){
+ let file=null;
+ $('#cropFile').onchange=async e=>{file=e.target.files[0];if(!file)return;try{const img=await loadImage(file);$('#cropPreview').innerHTML=`<img class="preview" src="${URL.createObjectURL(file)}" alt="Image preview"><p>Original: ${img.width} × ${img.height}px · ${formatBytes(file.size)}</p>`;}catch(err){$('#cropStatus').textContent=err.message;}};
+ $('#doCrop').onclick=async()=>{if(!file){$('#cropStatus').textContent='Choose an image first.';return;}try{const img=await loadImage(file),ratio=$('#cropRatio').value,wOut=Math.max(100,Math.min(5000,Number($('#cropWidth').value)||1080));let sw=img.width,sh=img.height;if(ratio!=='free'){const [rw,rh]=ratio.split(':').map(Number),r=rw/rh;if(sw/sh>r)sw=sh*r;else sh=sw/r;}const sx=(img.width-sw)/2,sy=(img.height-sh)/2,oh=Math.round(wOut*sh/sw),c=document.createElement('canvas');c.width=wOut;c.height=oh;c.getContext('2d').drawImage(img,sx,sy,sw,sh,0,0,wOut,oh);const blob=await canvasBlob(c,'image/jpeg',.92);const url=URL.createObjectURL(blob);$('#cropDownload').href=url;$('#cropDownload').classList.remove('hidden');$('#cropPreview').innerHTML=`<img class="preview" src="${url}" alt="Cropped image preview"><p>Output: ${wOut} × ${oh}px · ${formatBytes(blob.size)}</p>`;$('#cropStatus').textContent='Your cropped image is ready.';}catch(e){$('#cropStatus').textContent=e.message;}};
+}
+function initConverter(){
+ const units={length:{m:1,km:1000,cm:.01,mm:.001,mi:1609.344,ft:.3048,in:.0254},weight:{kg:1,g:.001,mg:.000001,lb:.45359237,oz:.028349523125},temp:{C:1,F:1,K:1}};
+ const labels={length:{m:'Metres (m)',km:'Kilometres (km)',cm:'Centimetres (cm)',mm:'Millimetres (mm)',mi:'Miles (mi)',ft:'Feet (ft)',in:'Inches (in)'},weight:{kg:'Kilograms (kg)',g:'Grams (g)',mg:'Milligrams (mg)',lb:'Pounds (lb)',oz:'Ounces (oz)'},temp:{C:'Celsius (°C)',F:'Fahrenheit (°F)',K:'Kelvin (K)'}};
+ function fill(){const cat=$('#unitCategory').value,opts=Object.entries(labels[cat]).map(([v,l])=>`<option value="${v}">${l}</option>`).join('');$('#unitFrom').innerHTML=opts;$('#unitTo').innerHTML=opts;$('#unitTo').selectedIndex=1;}
+ $('#unitCategory').onchange=fill;fill();
+ $('#convertUnit').onclick=()=>{const v=Number($('#unitValue').value),cat=$('#unitCategory').value,from=$('#unitFrom').value,to=$('#unitTo').value;if(!Number.isFinite(v)){$('#unitResult').textContent='Enter a valid number.';return;}let out;if(cat==='temp'){let c=from==='C'?v:from==='F'?(v-32)*5/9:v-273.15;out=to==='C'?c:to==='F'?c*9/5+32:c+273.15;}else out=v*units[cat][from]/units[cat][to];$('#unitResult').innerHTML=`<b>${v} ${from}</b> = <b>${Number(out.toPrecision(10)).toLocaleString(undefined,{maximumFractionDigits:8})} ${to}</b>`;};
+}
+function initLogo(){
+ const c=$('#logoCanvas'),ctx=c.getContext('2d');
+ const draw=()=>{const bg=$('#logoBg').value,fg=$('#logoFg').value,name=$('#logoName').value.trim()||'My Brand',tag=$('#logoTag').value.trim(),style=$('#logoStyle').value;ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=fg;ctx.font=`${style==='bold'?'800':style==='classic'?'600':'700'} 94px ${style==='classic'?'Georgia':'Arial'}`;ctx.fillText(name.slice(0,24),600,285,1000);if(tag){ctx.globalAlpha=.82;ctx.font='36px Arial';ctx.fillText(tag.slice(0,40),600,385,1000);ctx.globalAlpha=1;}ctx.strokeStyle=fg;ctx.globalAlpha=.35;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(250,465);ctx.lineTo(950,465);ctx.stroke();ctx.globalAlpha=1;};
+ $('#renderLogo').onclick=draw;['logoName','logoTag','logoBg','logoFg','logoStyle'].forEach(id=>$('#'+id).addEventListener('input',draw));$('#downloadLogo').onclick=()=>{const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='my-brand-logo.png';a.click();};draw();
+}
+
+$('#searchInput').addEventListener('input',filterTools);
+let currentFilter='all';
+$$('.filter').forEach(b=>b.addEventListener('click',()=>{currentFilter=b.dataset.filter;$$('.filter').forEach(x=>x.classList.toggle('active',x===b));filterTools();}));
+function filterTools(){const q=$('#searchInput').value.toLowerCase();let n=0;$$('.tool-card').forEach(c=>{const ok=(currentFilter==='all'||c.dataset.category===currentFilter)&&c.innerText.toLowerCase().includes(q);c.classList.toggle('hidden',!ok);if(ok)n++;});$('#toolCount').textContent=n+' tool'+(n===1?'':'s');$('#noResults').classList.toggle('hidden',n!==0);}
+const modalContent={
+about:['About Us','SmartStudent & Creator Hub brings simple, browser-based tools together for students, creators and everyday users around the world. Our goal is to make common digital tasks quick and accessible. This is an independent project and is not affiliated with Google, YouTube, Instagram or any examination authority.'],
+privacy:['Privacy Policy','Most tools process selected files and text locally in your browser. This starter version does not operate an account system or a site database. Some libraries and fonts load from third-party CDNs, and YouTube thumbnail previews load from YouTube image servers. Advertising, analytics, affiliate links and contact services are not automatically activated by this file. Before enabling any such service, publish a complete policy naming the providers, cookies or similar technologies used, data collected, purposes, retention periods, international transfers and user choices. Add a suitable consent mechanism where legally required.'],
+disclaimer:['Disclaimer','This website is provided for general information and convenience, without warranties. Output quality and file-size targets may vary by browser and input file. The CGPA result is only an estimate; always follow your institution’s official grading rules. Users must have permission to use content they upload or download. Ad-network approval and earnings are not guaranteed.'],
+contact:['Contact Us','For questions, feedback or partnership enquiries, add your real business email address here before publishing. Example format: hello@yourdomain.com. Do not publish a made-up email address.']
+};
+$$('[data-modal]').forEach(b=>b.onclick=()=>{const [title,body]=modalContent[b.dataset.modal];$('#modalTitle').textContent=title;$('#modalBody').textContent=body;$('#modal').classList.add('show');});
+$('#modalClose').onclick=()=>$('#modal').classList.remove('show');$('#modal').onclick=e=>{if(e.target===$('#modal'))$('#modal').classList.remove('show')};
+</script>
+</body>
+</html>
